@@ -556,3 +556,21 @@
     padding: 16px;
   }
 }
+.spinner {
+  animation: spin 1s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+.task-item.running {
+  border-left: 3px solid var(--accent);
+}
+
+.task-item.completed {
+  opacity: 0.85;
+}
+
