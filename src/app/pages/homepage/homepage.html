@@ -1,0 +1,156 @@
+<div class="home">
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">AI-Powered Development</div>
+
+        <h1 class="hero-title">
+          Build and deploy applications
+          <span class="gradient-text">prompts</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Describe your product. The platform plans, executes, and deploys it all while integrating you in the process.
+        </p>
+
+        <div class="cta-section">
+          <button class="btn-primary-custom" routerLink="project">
+            <span class="btn-icon">✨</span>
+            Create New Project
+          </button>
+          <p class="cta-hint">No setup required • Deploy in minutes</p>
+        </div>
+
+        <!-- Live Execution Preview -->
+        <div class="execution-preview">
+          <div class="preview-header">
+            <div class="preview-dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <span class="preview-title">Live Execution</span>
+          </div>
+          <div class="preview-content">
+            <div class="exec-line completed">
+              <span class="exec-icon">✓</span>
+              <span class="exec-text">Frontend generated</span>
+              <span class="exec-time">2.3s</span>
+            </div>
+            <div class="exec-line completed">
+              <span class="exec-icon">✓</span>
+              <span class="exec-text">Backend generated</span>
+              <span class="exec-time">1.8s</span>
+            </div>
+            <div class="exec-line completed">
+              <span class="exec-icon">✓</span>
+              <span class="exec-text">Authentication setup</span>
+              <span class="exec-time">1.2s</span>
+            </div>
+            <div class="exec-line running">
+              <span class="exec-icon spinner">⟳</span>
+              <span class="exec-text">Deploying infrastructure</span>
+              <span class="exec-time">3.1s</span>
+            </div>
+            <div class="exec-line pending">
+              <span class="exec-icon">○</span>
+              <span class="exec-text">Running tests</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated background gradient -->
+    <div class="gradient-bg"></div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Built for <span class="gradient-text">orchestrated workflows</span></h2>
+        <p class="section-subtitle">Deterministic execution with human oversight</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 1v6m0 6v6m-6-6H0m12 0h6"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Task Graph Execution</h3>
+          <p class="feature-description">
+            All workflows are executed as immutable DAGs. Track dependencies and parallelize work automatically.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Human-in-the-Loop</h3>
+          <p class="feature-description">
+            Execution pauses deterministically for user input. Review, approve, or modify at any stage.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Automated Deployment</h3>
+          <p class="feature-description">
+            Terraform-based provisioning and Dockerized execution. Infrastructure as code, versioned and reproducible.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Real-time Monitoring</h3>
+          <p class="feature-description">
+            Watch your application build in real-time. Full transparency into every step of the process.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Enterprise Security</h3>
+          <p class="feature-description">
+            End-to-end encryption, isolated execution environments, and compliance-ready infrastructure.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+          <h3 class="feature-title">Lightning Fast</h3>
+          <p class="feature-description">
+            Optimized agent execution with caching and parallel processing. Deploy in minutes, not hours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>

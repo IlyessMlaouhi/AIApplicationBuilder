@@ -1,0 +1,15 @@
+.sidebar {
+  background: var(--panel);
+  padding: 24px;
+}
+
+.item {
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.item.active {
+  background: var(--panel-light);
+  color: var(--text);
+}

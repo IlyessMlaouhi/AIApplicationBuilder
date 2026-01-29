@@ -1,0 +1,24 @@
+.tasks {
+  background: var(--panel);
+  padding: 24px;
+}
+
+.task {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.task.done {
+  background: #1f2b22;
+  color: #6bd88f;
+}
+
+.task.running {
+  background: #22233a;
+  color: #6c7cff;
+}
+
+.task.pending {
+  color: var(--muted);
+}

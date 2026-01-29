@@ -1,0 +1,139 @@
+<div class="projects-page">
+  <div class="container-fluid">
+    <div class="projects-layout">
+
+      <!-- Left Side - Chat Interface -->
+      <div class="chat-section">
+        <div class="chat-header">
+          <div class="chat-header-content">
+            <h2 class="chat-title">New Project</h2>
+            <span class="chat-status">{{ chatStatus }}</span>
+          </div>
+        </div>
+
+        <div class="chat-messages" #chatMessages>
+          <div *ngFor="let message of messages" class="message" [ngClass]="message.role">
+            <div class="message-avatar">
+              <span *ngIf="message.role === 'user'">👤</span>
+              <span *ngIf="message.role === 'assistant'">🤖</span>
+            </div>
+            <div class="message-content">
+              <div class="message-header">
+                <span class="message-sender">{{ message.role === 'user' ? 'You' : 'Genesis AI' }}</span>
+                <span class="message-time">{{ message.timestamp | date:'short' }}</span>
+              </div>
+              <div class="message-text">{{ message.content }}</div>
+            </div>
+          </div>
+
+          <!-- Typing Indicator -->
+          <div *ngIf="isTyping" class="message assistant">
+            <div class="message-avatar">
+              <span>🤖</span>
+            </div>
+            <div class="message-content">
+              <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <div class="chat-input-wrapper">
+            <textarea
+              class="chat-input"
+              [(ngModel)]="userInput"
+              (keydown.enter)="onEnterPress($event)"
+              placeholder="Describe your project idea..."
+              rows="1"
+              [disabled]="isTyping"
+            ></textarea>
+            <button
+              class="send-button"
+              (click)="sendMessage()"
+              [disabled]="!userInput.trim() || isTyping"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </div>
+          <p class="input-hint">Press Enter to send, Shift + Enter for new line</p>
+        </div>
+      </div>
+
+      <!-- Right Side - Execution Tracker -->
+      <div class="execution-section">
+        <div class="execution-header">
+          <h3 class="execution-title">Task Execution</h3>
+          <div class="execution-progress">
+            <span class="progress-text">{{ completedTasks }}/{{ totalTasks }} completed</span>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" [style.width.%]="progressPercentage"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="execution-tasks">
+          <div *ngFor="let task of tasks; let i = index"
+               class="task-item"
+               [ngClass]="task.status">
+            <div class="task-icon">
+              <span *ngIf="task.status === 'completed'">✓</span>
+              <span *ngIf="task.status === 'running'" class="spinner">⟳</span>
+              <span *ngIf="task.status === 'pending'">○</span>
+              <span *ngIf="task.status === 'failed'">✕</span>
+            </div>
+            <div class="task-content">
+              <div class="task-header">
+                <span class="task-name">{{ task.name }}</span>
+                <span class="task-duration" *ngIf="task.duration">{{ task.duration }}s</span>
+              </div>
+              <div class="task-description">{{ task.description }}</div>
+              <div class="task-output" *ngIf="task.output && task.status === 'completed'">
+                <code>{{ task.output }}</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State -->
+          <div *ngIf="tasks.length === 0" class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p class="empty-text">No tasks yet</p>
+            <p class="empty-hint">Start by describing your project</p>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="execution-actions" *ngIf="tasks.length > 0">
+          <button class="btn-secondary" (click)="pauseExecution()" *ngIf="hasRunningTasks">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+            Pause
+          </button>
+          <button class="btn-secondary" (click)="stopExecution()" *ngIf="hasRunningTasks">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="6" width="12" height="12"></rect>
+            </svg>
+            Stop
+          </button>
+          <button class="btn-primary-custom" (click)="deployProject()" *ngIf="allTasksCompleted">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 16 12 12 8 16"></polyline>
+              <line x1="12" y1="12" x2="12" y2="21"></line>
+              <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path>
+            </svg>
+            Deploy Project
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

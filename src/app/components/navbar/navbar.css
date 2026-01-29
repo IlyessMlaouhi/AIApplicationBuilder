@@ -1,0 +1,163 @@
+/* ===================================
+   NAVBAR - MODERN DESIGN
+   =================================== */
+
+.custom-navbar {
+  background: rgba(10, 10, 10, 0.8) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(75, 85, 99, 0.2);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.custom-navbar .container-fluid {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Brand/Logo */
+.navbar-brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff !important;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.navbar-brand:hover {
+  opacity: 0.8;
+}
+
+.brand-accent {
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navigation Links */
+.navbar-nav {
+  gap: 8px;
+}
+
+.nav-link {
+  color: #9ca3af !important;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 16px !important;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(75, 85, 99, 0.2);
+}
+
+.nav-link.active {
+  color: #8b5cf6 !important;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+/* Primary Button */
+.custom-navbar .btn-primary {
+  background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+  cursor: pointer;
+}
+
+.custom-navbar .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+}
+
+.custom-navbar .btn-primary:active {
+  transform: translateY(0);
+}
+
+.custom-navbar .btn-primary:focus {
+  outline: 2px solid #8b5cf6;
+  outline-offset: 2px;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+/* Remove Bootstrap default button shadows */
+.custom-navbar .btn {
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3) !important;
+}
+
+.custom-navbar .btn:hover {
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5) !important;
+}
+
+.custom-navbar .btn:active,
+.custom-navbar .btn:focus {
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5) !important;
+}
+
+/* Navbar Collapse */
+.navbar-collapse {
+  border: none !important;
+}
+
+/* Mobile Menu Toggle */
+.navbar-toggler {
+  border: 1px solid rgba(75, 85, 99, 0.3);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.navbar-toggler:hover {
+  background: rgba(75, 85, 99, 0.2);
+  border-color: rgba(139, 92, 246, 0.5);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+  border-color: #8b5cf6;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.75)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(75, 85, 99, 0.2);
+  }
+
+  .navbar-nav {
+    gap: 4px;
+  }
+
+  .custom-navbar .btn-primary {
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+/* Fix for any lingering Bootstrap issues */
+.custom-navbar .nav-item {
+  margin: 0;
+}
+
+.custom-navbar .navbar-nav .nav-link {
+  padding-right: 16px;
+  padding-left: 16px;
+}

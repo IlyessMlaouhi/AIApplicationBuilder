@@ -1,0 +1,41 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.messages {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.msg {
+  max-width: 70%;
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+}
+
+.msg.ai {
+  align-self: flex-start;
+  background: var(--panel-light);
+}
+
+.input {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
